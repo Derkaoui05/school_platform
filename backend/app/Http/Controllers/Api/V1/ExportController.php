@@ -28,7 +28,8 @@ class ExportController extends Controller
 
         return match ($format) {
             'csv' => $this->exportService->exportCsv($request->user(), $validated),
-            'pdf', 'html' => $this->exportService->exportPrintableHtml($request->user(), $validated),
+            'html' => $this->exportService->exportPrintableHtml($request->user(), $validated),
+            'pdf' => $this->exportService->exportPdf($request->user(), $validated),
             default => $this->exportService->exportXlsx($request->user(), $validated),
         };
     }

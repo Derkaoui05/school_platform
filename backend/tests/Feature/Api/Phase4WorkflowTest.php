@@ -166,9 +166,12 @@ class Phase4WorkflowTest extends TestCase
             ->get('/api/v1/exports/absences?format=csv')
             ->assertOk();
 
-        $this->actingAs($admin, 'sanctum')
+        $pdfRes = $this->actingAs($admin, 'sanctum')
             ->get('/api/v1/exports/absences?format=pdf')
-            ->assertOk();
+            ->assertOk()
+            ->assertHeader('content-type', 'application/pdf');
+
+        $this->assertStringStartsWith('%PDF-', $pdfRes->getContent());
     }
 
     public function test_admin_can_update_settings_and_read_audit_logs(): void
@@ -187,6 +190,23 @@ class Phase4WorkflowTest extends TestCase
 
         $this->actingAs($admin, 'sanctum')
             ->getJson('/api/v1/audit-logs')
+            ->assertOk();
+    }
+
+    public function test_filament_admin_pages_and_resources_are_accessible_to_admin(): void
+    {
+        $admin = User::query()->where('email', 'admin@school.test')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->get('/admin/reports')
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->get('/admin/settings')
             ->assertOk();
     }
 }

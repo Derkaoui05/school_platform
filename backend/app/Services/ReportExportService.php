@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AttendanceRecord;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Collection;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer as XlsxWriter;
@@ -134,6 +135,18 @@ class ReportExportService
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
+    }
+
+    public function exportPdf(User $user, array $filters): Response
+    {
+        $records = $this->queryRecords($user, $filters);
+        $filename = 'absences-report-'.now()->format('Y-m-d').'.pdf';
+
+        $pdf = Pdf::loadView('exports.absences-pdf', [
+            'records' => $records,
+        ])->setPaper('a4', 'landscape');
+
+        return $pdf->download($filename);
     }
 
     public function exportPrintableHtml(User $user, array $filters): Response
