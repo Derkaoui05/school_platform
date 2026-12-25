@@ -1,0 +1,66 @@
+{
+  "app": {
+    "name": "Gestion des Absences",
+    "subtitle": "Plateforme scolaire de suivi des présences et absences",
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue.",
+    "retry": "Réessayer",
+    "empty": "Aucune donnée disponible.",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "submit": "Soumettre",
+    "logout": "Déconnexion",
+    "language": "Langue"
+  },
+  "auth": {
+    "loginTitle": "Connexion",
+    "loginSubtitle": "Accédez à votre espace professeur ou étudiant",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "rememberMe": "Se souvenir de moi",
+    "signIn": "Se connecter",
+    "forgotPassword": "Mot de passe oublié ?",
+    "forgotTitle": "Réinitialiser le mot de passe",
+    "forgotSubtitle": "Entrez votre adresse e-mail pour recevoir un lien de réinitialisation.",
+    "sendResetLink": "Envoyer le lien",
+    "resetTitle": "Nouveau mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "resetPassword": "Mettre à jour",
+    "backToLogin": "Retour à la connexion",
+    "invalidCredentials": "Identifiants invalides ou compte désactivé.",
+    "resetSent": "Si cette adresse existe, un lien de réinitialisation a été envoyé.",
+    "resetSuccess": "Votre mot de passe a été mis à jour.",
+    "adminRedirectNotice": "Les administrateurs accèdent au panneau dédié."
+  },
+  "nav": {
+    "today": "Séances du jour",
+    "classes": "Mes classes",
+    "history": "Historique",
+    "stats": "Statistiques",
+    "myAbsences": "Mes absences",
+    "justifications": "Justificatifs",
+    "adminPanel": "Panneau Admin"
+  },
+  "roles": {
+    "admin": "Administrateur",
+    "professor": "Professeur",
+    "student": "Étudiant"
+  },
+  "professor": {
+    "todayTitle": "Séances du jour",
+    "todaySubtitle": "Ouvrez une séance pour faire l'appel en moins de 30 secondes.",
+    "noSessionsToday": "Aucune séance programmée aujourd'hui.",
+    "classesTitle": "Mes classes",
+    "historyTitle": "Historique des appels",
+    "statsTitle": "Statistiques de mes matières",
+    "phaseNotice": "La gestion complète de l'appel et des séances sera activée à la Phase 3."
+  },
+  "student": {
+    "absencesTitle": "Mes absences",
+    "absencesSubtitle": "Consultez votre historique d'absences et déposez vos justificatifs.",
+    "submitJustification": "Déposer un justificatif",
+    "noAbsences": "Aucune absence enregistrée.",
+    "phaseNotice": "Le dépôt et le suivi des justificatifs seront activés à la Phase 4."
+  }
+}

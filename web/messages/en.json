@@ -1,0 +1,66 @@
+{
+  "app": {
+    "name": "Absence Management",
+    "subtitle": "School attendance and absence tracking platform",
+    "loading": "Loading...",
+    "error": "An error occurred.",
+    "retry": "Retry",
+    "empty": "No data available.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "logout": "Log out",
+    "language": "Language"
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Access your professor or student workspace",
+    "email": "Email address",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "signIn": "Sign in",
+    "forgotPassword": "Forgot password?",
+    "forgotTitle": "Reset password",
+    "forgotSubtitle": "Enter your email address to receive a reset link.",
+    "sendResetLink": "Send reset link",
+    "resetTitle": "New password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "resetPassword": "Update password",
+    "backToLogin": "Back to sign in",
+    "invalidCredentials": "Invalid credentials or disabled account.",
+    "resetSent": "If this email exists, a reset link has been sent.",
+    "resetSuccess": "Your password has been updated.",
+    "adminRedirectNotice": "Administrators use the dedicated admin panel."
+  },
+  "nav": {
+    "today": "Today's sessions",
+    "classes": "My classes",
+    "history": "History",
+    "stats": "Statistics",
+    "myAbsences": "My absences",
+    "justifications": "Justifications",
+    "adminPanel": "Admin Panel"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "professor": "Professor",
+    "student": "Student"
+  },
+  "professor": {
+    "todayTitle": "Today's sessions",
+    "todaySubtitle": "Open a session to take attendance in under 30 seconds.",
+    "noSessionsToday": "No sessions scheduled today.",
+    "classesTitle": "My classes",
+    "historyTitle": "Attendance history",
+    "statsTitle": "My subjects statistics",
+    "phaseNotice": "Full attendance sheet and session management will be enabled in Phase 3."
+  },
+  "student": {
+    "absencesTitle": "My absences",
+    "absencesSubtitle": "Review your absence history and submit justifications.",
+    "submitJustification": "Submit justification",
+    "noAbsences": "No absences recorded.",
+    "phaseNotice": "Justification upload and review will be enabled in Phase 4."
+  }
+}

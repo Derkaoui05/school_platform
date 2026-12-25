@@ -1,0 +1,66 @@
+{
+  "app": {
+    "name": "إدارة الغياب",
+    "subtitle": "منصة مدرسية لتتبع الحضور والغياب",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما.",
+    "retry": "إعادة المحاولة",
+    "empty": "لا توجد بيانات متاحة.",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "submit": "إرسال",
+    "logout": "تسجيل الخروج",
+    "language": "اللغة"
+  },
+  "auth": {
+    "loginTitle": "تسجيل الدخول",
+    "loginSubtitle": "ادخل إلى فضاء الأستاذ أو التلميذ",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "rememberMe": "تذكرني",
+    "signIn": "دخول",
+    "forgotPassword": "هل نسيت كلمة المرور؟",
+    "forgotTitle": "إعادة تعيين كلمة المرور",
+    "forgotSubtitle": "أدخل بريدك الإلكتروني لتلقي رابط إعادة التعيين.",
+    "sendResetLink": "إرسال الرابط",
+    "resetTitle": "كلمة مرور جديدة",
+    "newPassword": "كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "resetPassword": "تحديث",
+    "backToLogin": "العودة إلى تسجيل الدخول",
+    "invalidCredentials": "بيانات الدخول غير صحيحة أو الحساب معطل.",
+    "resetSent": "إذا كان هذا البريد مسجلاً فقد تم إرسال رابط إعادة التعيين.",
+    "resetSuccess": "تم تحديث كلمة المرور بنجاح.",
+    "adminRedirectNotice": "يدخل المشرفون عبر لوحة الإدارة المخصصة."
+  },
+  "nav": {
+    "today": "حصص اليوم",
+    "classes": "أقسامي",
+    "history": "السجل",
+    "stats": "الإحصائيات",
+    "myAbsences": "غياباتي",
+    "justifications": "المبررات",
+    "adminPanel": "لوحة الإدارة"
+  },
+  "roles": {
+    "admin": "مشرف",
+    "professor": "أستاذ",
+    "student": "تلميذ"
+  },
+  "professor": {
+    "todayTitle": "حصص اليوم",
+    "todaySubtitle": "افتح حصة لتسجيل الحضور في أقل من 30 ثانية.",
+    "noSessionsToday": "لا توجد حصص مبرمجة اليوم.",
+    "classesTitle": "أقسامي",
+    "historyTitle": "سجل الحضور",
+    "statsTitle": "إحصائيات موادي",
+    "phaseNotice": "سيتم تفعيل لائحة الحضور الكاملة وإدارة الحصص في المرحلة 3."
+  },
+  "student": {
+    "absencesTitle": "غياباتي",
+    "absencesSubtitle": "اطلع على سجل غياباتك وأرسل المبررات.",
+    "submitJustification": "إرسال مبرر",
+    "noAbsences": "لا توجد غيابات مسجلة.",
+    "phaseNotice": "سيتم تفعيل رفع المبررات ومراجعتها في المرحلة 4."
+  }
+}
