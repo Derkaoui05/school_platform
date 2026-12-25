@@ -17,6 +17,7 @@ class AttendanceService
 {
     public function __construct(
         private readonly AuditLogService $auditLogService,
+        private readonly AlertService $alertService,
     ) {}
 
     public function getSheet(CourseSession $session): array
@@ -183,6 +184,10 @@ class AttendanceService
                 $session->update(['status' => SessionStatus::InProgress]);
             }
         });
+
+        if ($submit) {
+            $this->alertService->evaluateSessionAlerts($session->refresh());
+        }
 
         return $this->getSheet($session->refresh());
     }

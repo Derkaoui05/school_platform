@@ -2,10 +2,16 @@
 
 use App\Http\Controllers\Api\V1\AcademicYearController;
 use App\Http\Controllers\Api\V1\AttendanceController;
+use App\Http\Controllers\Api\V1\AuditLogController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CourseSessionController;
+use App\Http\Controllers\Api\V1\DashboardController;
+use App\Http\Controllers\Api\V1\ExportController;
+use App\Http\Controllers\Api\V1\JustificationController;
+use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\ProfessorController;
 use App\Http\Controllers\Api\V1\SchoolClassController;
+use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\StudentController;
 use App\Http\Controllers\Api\V1\SubjectController;
 use App\Http\Controllers\Api\V1\TeachingAssignmentController;
@@ -40,6 +46,20 @@ Route::prefix('v1')->group(function (): void {
         Route::middleware('role:professor,admin')->get('/professor/ping', fn () => response()->json(['data' => ['ok' => true, 'role' => auth()->user()->role->value]]));
         Route::middleware('role:student,admin')->get('/student/ping', fn () => response()->json(['data' => ['ok' => true, 'role' => auth()->user()->role->value]]));
 
+        // Notifications (all authenticated users)
+        Route::get('/notifications', [NotificationController::class, 'index']);
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead']);
+        Route::post('/notifications/{id}/read', [NotificationController::class, 'markRead']);
+
+        // Dashboard overview (scoped by role)
+        Route::get('/dashboard/overview', [DashboardController::class, 'overview']);
+
+        // Justifications
+        Route::get('/justifications', [JustificationController::class, 'index']);
+        Route::post('/justifications', [JustificationController::class, 'store']);
+        Route::get('/justifications/{justification}', [JustificationController::class, 'show']);
+        Route::get('/justifications/{justification}/file', [JustificationController::class, 'download']);
+
         // Admin-only management
         Route::middleware('role:admin')->group(function (): void {
             Route::post('/academic-years/{academicYear}/set-current', [AcademicYearController::class, 'setCurrent']);
@@ -71,6 +91,13 @@ Route::prefix('v1')->group(function (): void {
 
             Route::post('/sessions', [CourseSessionController::class, 'store']);
             Route::post('/sessions/{courseSession}/cancel', [CourseSessionController::class, 'cancel']);
+
+            Route::post('/justifications/{justification}/review', [JustificationController::class, 'review']);
+
+            Route::get('/settings', [SettingController::class, 'index']);
+            Route::patch('/settings', [SettingController::class, 'update']);
+
+            Route::get('/audit-logs', [AuditLogController::class, 'index']);
         });
 
         // Scoped admin & professor endpoints
@@ -91,6 +118,10 @@ Route::prefix('v1')->group(function (): void {
 
             Route::get('/sessions/{courseSession}/attendance', [AttendanceController::class, 'show']);
             Route::put('/sessions/{courseSession}/attendance', [AttendanceController::class, 'update']);
+
+            Route::get('/dashboard/absence-rates', [DashboardController::class, 'absenceRates']);
+            Route::get('/dashboard/trends', [DashboardController::class, 'trends']);
+            Route::get('/exports/absences', [ExportController::class, 'absences']);
         });
 
         // Student profile & absences (Policy allows admin, assigned prof, or student itself)

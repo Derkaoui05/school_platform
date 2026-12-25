@@ -48,7 +48,7 @@ php artisan test
 ## Delivery Phases
 
 - [x] **Phase 1**: Setup, Docker Compose, DB schema & migrations, Sanctum auth (cookie + token), roles & policies, Filament panel, Next.js web auth & i18n (`fr`, `en`, `ar` RTL), seeders, auth tests.
-- [ ] **Phase 2**: Students, professors, classes, subjects, enrollments & transfers, teaching assignments, CSV/Excel import.
-- [ ] **Phase 3**: Timetable, sessions, attendance sheet (<30s mobile-first), 48h edit rule, AuditLog.
-- [ ] **Phase 4**: Justifications, configurable alerts, dashboards, PDF & Excel exports.
-- [ ] **Phase 5**: Expo mobile app.
+- [x] **Phase 2**: Students, professors, classes, subjects, enrollments & transfers, teaching assignments, CSV/Excel import.
+- [x] **Phase 3**: Timetable, sessions, attendance sheet (<30s mobile-first), 48h edit rule, AuditLog.
+- [x] **Phase 4**: Justifications, configurable alerts, dashboards, PDF & Excel exports.
+- [ ] **Phase 5**: Expo mobile app (deferred until requested).
