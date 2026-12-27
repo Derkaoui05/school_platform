@@ -21,6 +21,9 @@ class User extends Authenticatable implements FilamentUser
     protected $fillable = [
         'name',
         'email',
+        'birth_date',
+        'cin',
+        'phone',
         'password',
         'role',
         'locale',
@@ -37,6 +40,7 @@ class User extends Authenticatable implements FilamentUser
     {
         return [
             'email_verified_at' => 'datetime',
+            'birth_date' => 'date',
             'password' => 'hashed',
             'role' => UserRole::class,
             'is_active' => 'boolean',

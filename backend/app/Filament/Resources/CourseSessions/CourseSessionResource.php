@@ -84,6 +84,13 @@ class CourseSessionResource extends Resource
                 ]),
             ])
             ->recordActions([
+                Action::make('fill_attendance')
+                    ->label('Saisir l’appel')
+                    ->icon(Heroicon::OutlinedClipboardDocumentCheck)
+                    ->color('primary')
+                    ->visible(fn (CourseSession $record) => $record->status !== SessionStatus::Cancelled)
+                    ->url(fn (CourseSession $record) => rtrim(env('FRONTEND_URL', 'http://localhost:3000'), '/')."/professor/sessions/{$record->id}/attendance")
+                    ->openUrlInNewTab(),
                 Action::make('cancel')
                     ->label('Annuler')
                     ->icon(Heroicon::OutlinedXCircle)

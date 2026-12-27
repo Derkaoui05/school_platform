@@ -38,9 +38,12 @@ class SubjectController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
+            'program_id' => ['nullable', 'uuid', 'exists:programs,id'],
             'code' => ['required', 'string', 'max:30', 'unique:subjects,code'],
             'name' => ['required', 'string', 'max:120'],
             'default_hours_per_week' => ['sometimes', 'integer', 'min:1', 'max:40'],
+            'semester' => ['nullable', 'integer', 'min:1', 'max:12'],
+            'total_hours' => ['nullable', 'integer', 'min:1', 'max:1000'],
         ]);
 
         return response()->json(['data' => $this->service->createSubject($validated, $request->user())], 201);

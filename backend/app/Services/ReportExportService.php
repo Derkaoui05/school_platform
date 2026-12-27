@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Enums\EnrollmentStatus;
 use App\Models\AttendanceRecord;
+use App\Models\SchoolClass;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Collection;
@@ -135,6 +137,34 @@ class ReportExportService
         }, $filename, [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
+    }
+
+    public function exportFichePresencePdf(SchoolClass $schoolClass, array $meta = []): Response
+    {
+        $schoolClass->loadMissing(['academicYear', 'program']);
+
+        $enrollments = $schoolClass->enrollments()
+            ->with('student.user')
+            ->where('status', EnrollmentStatus::Active->value)
+            ->whereNull('ended_at')
+            ->get()
+            ->filter(fn ($enrollment) => $enrollment->student && ! $enrollment->student->isArchived())
+            ->sortBy(fn ($enrollment) => $enrollment->student->user?->name ?? '')
+            ->values();
+
+        $filename = 'fiche-presence-'.str()->slug($schoolClass->name).'-'.now()->format('Y-m-d').'.pdf';
+
+        $pdf = Pdf::loadView('exports.fiche-presence-pdf', [
+            'schoolClass' => $schoolClass,
+            'enrollments' => $enrollments,
+            'moduleName' => $meta['module_name'] ?? null,
+            'professorName' => $meta['professor_name'] ?? null,
+            'sessionDate' => $meta['session_date'] ?? null,
+            'timeSlot' => $meta['time_slot'] ?? null,
+            'room' => $meta['room'] ?? null,
+        ])->setPaper('a4', 'portrait');
+
+        return $pdf->download($filename);
     }
 
     public function exportPdf(User $user, array $filters): Response

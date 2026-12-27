@@ -7,17 +7,20 @@ use App\Http\Controllers\Controller;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Services\EnrollmentService;
+use App\Services\ReportExportService;
 use App\Services\SchoolClassService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\Response;
 
 class SchoolClassController extends Controller
 {
     public function __construct(
         private readonly SchoolClassService $schoolClassService,
         private readonly EnrollmentService $enrollmentService,
+        private readonly ReportExportService $reportExportService,
     ) {}
 
     public function index(Request $request): JsonResponse
@@ -63,6 +66,7 @@ class SchoolClassController extends Controller
 
         $validated = $request->validate([
             'academic_year_id' => ['required', 'uuid', 'exists:academic_years,id'],
+            'program_id' => ['nullable', 'uuid', 'exists:programs,id'],
             'name' => [
                 'required',
                 'string',
@@ -153,5 +157,20 @@ class SchoolClassController extends Controller
         );
 
         return response()->json(['data' => $enrollment], 201);
+    }
+
+    public function fichePresence(Request $request, SchoolClass $schoolClass): Response
+    {
+        Gate::authorize('view', $schoolClass);
+
+        $validated = $request->validate([
+            'module_name' => ['nullable', 'string', 'max:150'],
+            'professor_name' => ['nullable', 'string', 'max:150'],
+            'session_date' => ['nullable', 'string', 'max:30'],
+            'time_slot' => ['nullable', 'string', 'max:50'],
+            'room' => ['nullable', 'string', 'max:60'],
+        ]);
+
+        return $this->reportExportService->exportFichePresencePdf($schoolClass, $validated);
     }
 }

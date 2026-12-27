@@ -22,6 +22,9 @@ class StudentService
             $user = User::query()->create([
                 'name' => $data['name'],
                 'email' => $data['email'],
+                'birth_date' => $data['birth_date'] ?? null,
+                'cin' => $data['cin'] ?? null,
+                'phone' => $data['phone'] ?? null,
                 'password' => Hash::make($data['password'] ?? Str::random(16)),
                 'role' => UserRole::Student,
                 'locale' => $data['locale'] ?? 'fr',
@@ -69,6 +72,9 @@ class StudentService
             $userUpdates = array_filter([
                 'name' => $data['name'] ?? null,
                 'email' => $data['email'] ?? null,
+                'birth_date' => $data['birth_date'] ?? null,
+                'cin' => $data['cin'] ?? null,
+                'phone' => $data['phone'] ?? null,
                 'locale' => $data['locale'] ?? null,
             ], static fn ($v) => $v !== null);
 

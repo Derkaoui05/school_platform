@@ -56,8 +56,10 @@ class StudentResource extends Resource
                 TextColumn::make('student_code')->label('Code')->searchable()->sortable(),
                 TextColumn::make('user.name')->label('Nom')->searchable()->sortable(),
                 TextColumn::make('user.email')->label('Email')->searchable(),
+                TextColumn::make('user.cin')->label('CIN')->searchable(),
+                TextColumn::make('user.birth_date')->label('Naissance')->date('d/m/Y'),
+                TextColumn::make('user.phone')->label('Tél.')->searchable(),
                 TextColumn::make('activeEnrollment.schoolClass.name')->label('Classe active')->badge()->color('info'),
-                TextColumn::make('phone')->label('Téléphone'),
                 TextColumn::make('archived_at')->label('Statut')
                     ->formatStateUsing(fn ($state) => $state ? 'Archivé' : 'Actif')
                     ->badge()

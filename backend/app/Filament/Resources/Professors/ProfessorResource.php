@@ -51,8 +51,10 @@ class ProfessorResource extends Resource
                 TextColumn::make('employee_code')->label('Matricule')->searchable()->sortable(),
                 TextColumn::make('user.name')->label('Nom')->searchable()->sortable(),
                 TextColumn::make('user.email')->label('Email')->searchable(),
+                TextColumn::make('user.cin')->label('CIN')->searchable(),
+                TextColumn::make('user.birth_date')->label('Naissance')->date('d/m/Y'),
                 TextColumn::make('specialty')->label('Spécialité')->searchable(),
-                TextColumn::make('phone')->label('Téléphone'),
+                TextColumn::make('user.phone')->label('Téléphone'),
                 TextColumn::make('archived_at')->label('Statut')
                     ->formatStateUsing(fn ($state) => $state ? 'Archivé' : 'Actif')
                     ->badge()

@@ -15,6 +15,7 @@ class SchoolClass extends Model
 
     protected $fillable = [
         'academic_year_id',
+        'program_id',
         'name',
         'level',
         'capacity',
@@ -32,6 +33,11 @@ class SchoolClass extends Model
     public function academicYear(): BelongsTo
     {
         return $this->belongsTo(AcademicYear::class);
+    }
+
+    public function program(): BelongsTo
+    {
+        return $this->belongsTo(Program::class);
     }
 
     public function enrollments(): HasMany

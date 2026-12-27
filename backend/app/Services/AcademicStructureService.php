@@ -39,6 +39,9 @@ class AcademicStructureService
             $user = User::query()->create([
                 'name' => $data['name'],
                 'email' => $data['email'],
+                'birth_date' => $data['birth_date'] ?? null,
+                'cin' => $data['cin'] ?? null,
+                'phone' => $data['phone'] ?? null,
                 'password' => Hash::make($data['password'] ?? Str::random(16)),
                 'role' => UserRole::Professor,
                 'locale' => $data['locale'] ?? 'fr',
@@ -67,6 +70,9 @@ class AcademicStructureService
             $userUpdates = array_filter([
                 'name' => $data['name'] ?? null,
                 'email' => $data['email'] ?? null,
+                'birth_date' => $data['birth_date'] ?? null,
+                'cin' => $data['cin'] ?? null,
+                'phone' => $data['phone'] ?? null,
                 'locale' => $data['locale'] ?? null,
             ], static fn ($v) => $v !== null);
 
@@ -105,14 +111,18 @@ class AcademicStructureService
     public function createSubject(array $data, ?User $actor = null): Subject
     {
         $subject = Subject::query()->create([
+            'program_id' => $data['program_id'] ?? null,
             'code' => strtoupper($data['code']),
             'name' => $data['name'],
             'default_hours_per_week' => $data['default_hours_per_week'] ?? 2,
+            'semester' => $data['semester'] ?? null,
+            'total_hours' => $data['total_hours'] ?? null,
         ]);
 
         $this->auditLogService->log($actor, $subject, 'created', null, [
             'code' => $subject->code,
             'name' => $subject->name,
+            'program_id' => $subject->program_id,
         ]);
 
         return $subject;

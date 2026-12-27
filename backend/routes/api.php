@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\V1\ExportController;
 use App\Http\Controllers\Api\V1\JustificationController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\ProfessorController;
+use App\Http\Controllers\Api\V1\ProgramController;
 use App\Http\Controllers\Api\V1\SchoolClassController;
 use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\StudentController;
@@ -68,6 +69,9 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/professors/{professor}/archive', [ProfessorController::class, 'archive']);
             Route::apiResource('professors', ProfessorController::class)->except(['destroy']);
 
+            Route::post('/programs/{program}/archive', [ProgramController::class, 'archive']);
+            Route::apiResource('programs', ProgramController::class)->except(['destroy']);
+
             Route::post('/subjects/{subject}/archive', [SubjectController::class, 'archive']);
             Route::apiResource('subjects', SubjectController::class)->except(['destroy']);
 
@@ -106,6 +110,7 @@ Route::prefix('v1')->group(function (): void {
             Route::get('/classes', [SchoolClassController::class, 'index']);
             Route::get('/classes/{schoolClass}', [SchoolClassController::class, 'show']);
             Route::get('/classes/{schoolClass}/students', [SchoolClassController::class, 'students']);
+            Route::get('/classes/{schoolClass}/fiche-presence', [SchoolClassController::class, 'fichePresence']);
             Route::get('/teaching-assignments', [TeachingAssignmentController::class, 'index']);
             Route::get('/teaching-assignments/{teachingAssignment}', [TeachingAssignmentController::class, 'show']);
 

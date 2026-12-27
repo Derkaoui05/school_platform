@@ -15,6 +15,7 @@ class SchoolClassService
     {
         $class = SchoolClass::query()->create([
             'academic_year_id' => $data['academic_year_id'],
+            'program_id' => $data['program_id'] ?? null,
             'name' => $data['name'],
             'level' => $data['level'] ?? null,
             'capacity' => $data['capacity'] ?? null,
@@ -37,6 +38,7 @@ class SchoolClassService
         ];
 
         $class->update(array_filter([
+            'program_id' => $data['program_id'] ?? null,
             'name' => $data['name'] ?? null,
             'level' => $data['level'] ?? null,
             'capacity' => $data['capacity'] ?? null,
